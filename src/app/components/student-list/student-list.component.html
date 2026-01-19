@@ -1,0 +1,37 @@
+
+<div class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>contact</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of stdList; let i = index; ">
+            <td>{{i + 1}}</td>
+            <td>{{std.fname}} {{std.lname}}</td>
+            <td>{{std.email}}</td>
+            <td>{{std.contact}}</td>
+            
+            <td class="text-center">
+                <button
+                (click)="onEdit(std)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon></button>
+            </td>
+            <td class="text-center">
+                <button
+                (click)="onRemove(std.stdid)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon></button>
+            </td>
+            
+
+        </tr>
+    </tbody>
+</div>
